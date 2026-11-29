@@ -22,8 +22,16 @@ MEDIUM both sides can already read. Three mediums, in preference order.
   stdio for local pairs (e.g. =qoder --acp=).
 - Envelope (JSON): ={from, to, repo, item, prompt, evidence_path,
   timeout}=.
+- =from= is REQUIRED and names the prompter's model, author-identity
+  format (=from: "GLM 5.3 <glm-5.3@z.ai>"=) — members must know who's
+  talking/prompting (Owner order 2026-11-29).
 - Reply = the work product; it lands on the repo bus (commit by the
   receiver or the runner).
+- The commit a prompted/spawned run produces carries the prompter as
+  a trailer (Owner order 2026-11-29):
+
+  : Prompted-by: MODEL <model@provider>
+
 - Auth: key NAME via env var; the value never enters chat, config or
   logs (env-var law).
 

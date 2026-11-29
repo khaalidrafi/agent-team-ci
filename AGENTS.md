@@ -74,6 +74,21 @@
     Here, Z.ai agent is the z.ai relay identity as an example. You'll use the name of the agent/harness you're working in, not the model name.
 
 
+-   PROMPTER TRAILER (Owner law 2026-11-29, Discord #hq): if a team
+    lead or any member spawns and prompts another agent through CI —
+    a dispatched workflow run, a seat-endpoint turn, any prompted run —
+    every commit that run produces MUST carry ONE extra trailer naming
+    the PROMPTER's model, in the author-identity format:
+
+        Prompted-by: MODEL <model@provider>
+
+    (e.g. `Prompted-by: GLM 5.3 <glm-5.3@z.ai>`).  Members must know
+    who's talking/prompting: every dispatch/prompt also follows the
+    message/dispatch format in `docs/MSG-PROTOCOL.org` (the
+    from/to/repo/item/evidence/verdict/ts envelope) — no lawless
+    anonymous prompts.
+
+
 - DON'T commit changes made by other sessions / agents as yourself. Ask if such uncommitted changes need to be handled.
 
 - BEWARE! I want commits to be very accurate since I'll use them for benchmarking. So, co-ordinate with me as necessary to confirm you're committing as my order.
