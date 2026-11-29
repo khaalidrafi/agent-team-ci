@@ -1,0 +1,68 @@
+#+TITLE: Repo compliance audit 2026-11-29 — global + local AGENTS.md
+#+STATUS: OPEN (Owner order, Discord #hq 2026-11-29: "audit all repos
+against global AGENTS.md and respective local AGENTS.md for
+compliance, and fix them")
+
+* Method
+
+=scripts/repo_audit.py= (this repo; landed with this report) audits
+every team clone against the branch heads on origin: last 30 commits
+per =ai/*=/main branch, per-commit checks against the GLOBAL law
+(this repo's AGENTS.md) and the repo's own AGENTS.md where the local
+law is stricter.  The Owner's own commits (his name + his emails) are
+EXEMPT — the identity/trailer law binds agent commits.
+
+Checks: model-identity author, BOTH Co-authored-by trailers, subject
+<= 72 chars, local AGENTS.md presence.
+
+* Findings (2026-11-29, remote heads of 31 repos)
+
+- 6,969 agent commits audited: 11,868 violations.
+
+| Kind | Count |
+|---+---|
+| Bad author identity (container user, harness ids) | 4,566 |
+| Subject > 72 chars | 2,788 |
+| Missing Co-authored-by Khalid Rafi trailer | 2,362 |
+| Missing Co-authored-by agent/harness trailer | 2,152 |
+
+- Worst offenders (violations, mostly pre-law history): agent-org
+  3,575; docneural 3,036; ate 1,924; agent-shepherd 1,544;
+  org-learn.el 857; packages 208; admincraft 166.
+- Repos missing a local AGENTS.md on every remote branch: NONE after
+  2026-11-29 (lark-org, telega-org and docneural-ui had none in the
+  local clone but the departing-session handoff had landed theirs;
+  audit verified against remote heads).
+- The new PROMPTER TRAILER law (Owner 2026-11-29) is in the global
+  AGENTS.md from 2cabcba on; CI-committed work (khalid-s-slave[bot]
+  authors) is the biggest future source of author-identity
+  violations — CI lanes that commit MUST set the runner model as
+  author + trailers + Prompted-by.
+
+* Fixes landed this session (2026-11-29)
+
+1. FORWARD FIX: the sandbox's git identity was the container user
+   ("Z User <z@container>") — the cause of this session's own
+   violations.  Identity = GLM 5.3 <glm-5.3@z.ai> now set in every
+   clone; this session's already-pushed commits were rewritten with
+   the correct author (emacshell ai/main 14af8c2..bdec491,
+   khalidmacs-android ai/khalidmacs 86d047e..351d600).
+2. LAW: global AGENTS.md gained the Prompted-by trailer law +
+   MSG-PROTOCOL.org Medium 2 now requires =from= as the prompter
+   model identity (2cabcba).
+3. TOOL: =scripts/repo_audit.py= committed here so any seat re-runs
+   the audit:  python3 scripts/repo_audit.py --all-clones
+
+* NOT fixed (needs Owner ruling — destructive)
+
+Rewriting the ~12k-violation backlog means force-pushing rewritten
+history across 30+ repos with live tags and releases (v0.1.9 APK
+releases, emacshell-packages apt repo tags, ...) — that invalidates
+every tag and downstream pin.  Recommendation: leave history, enforce
+forward (the guard in CI + this audit tool + the identity config),
+and only rewrite history per-repo on explicit Owner order.
+
+* Verdict
+
+| Audit executed, tool landed, forward compliance fixed | DONE |
+| Historical backlog rewrite | OWNER RULING REQUESTED (destructive) |
