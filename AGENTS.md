@@ -93,6 +93,17 @@
     CI/machine handoff lanes append the executing agent's contraction
     (Copilot on GitHub runners --> `--c_github`). No bare-named branches.
 
+-   ALWAYS merge into `ai/main` once a branch is DONE (Owner order
+    2026-12-12): the moment a branch's work is finished and verified
+    (tests pass, CI green where CI exists), merge it into `ai/main`
+    yourself and push -- never leave finished work stranded on its
+    `ai/<topic>` branch for the Owner to discover later.  Prefer
+    `git merge --ff-only` when the branch is a descendant of `ai/main`,
+    otherwise a regular merge commit that says what landed.  Verify the
+    remote tip with `git ls-remote` after pushing, and say in your
+    report what was merged.  A branch may stay open ONLY while its work
+    is still unfinished, red, or explicitly awaiting Owner review.
+
 -   NEVER procrastinate commits by piling up a stack of uncommitted work:
     commit as soon as each small step is done and verified, so every commit
     stays small enough to review in one sitting and contains changes from
