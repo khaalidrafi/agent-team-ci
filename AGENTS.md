@@ -5,6 +5,7 @@
 ## Environment
 
 -   Guix (`master`) on an ASUS X451MA (Intel Celeron, 4 GB RAM). Guix first; Nix as fallback for missing packages.
+-   Android test device: Redmi 8A running AOSPA K4.19 Uvite Beta ROM (Android 14 / API 34, Snapdragon 439 `arm64-v8a`, 2-3 GB RAM).
 -   Be careful with binaries: Guix does not use FHS. Verify that installed binaries work (no "file not found" errors).
 -   `guix system` / `guix home reconfigure` recompiles the local `brix` channel; be patient and never run two instances in parallel. Use `-v` for progress.
 -   Search with modern tools, always: `rg` (not `grep -r`), `fd` (not `find`), and `rg --files` / `fd -t f` for listings. They are faster, they respect `.gitignore`, and they do not stall the machine scanning `/gnu/store`. Never let `find /` or `grep -r /` near a path run: bound searches with `-d`/`--max-depth` and exclude `/gnu/store`, `~/.guix-home`, `~/.cache` etc.
@@ -55,6 +56,8 @@
         so trailers after the first body line were invisible. Split the
         four leading fields with parameter expansion instead.
 
+-   AGENTS.MD IN EVERY REPO AND PKG (Owner order 2026-11-30, Discord #hq: "New pkgs should always have an AGENTS.md"): every NEW repo — and every new package in ANY form (Emacs pkg, termux/apt pkg, library, feature module, skill repo) — ships with its own AGENTS.md from the FIRST delivery: identity/commit law, the pkg's purpose, how to build and test it. Existing repos/packages get one on the next visit. A repo or package without an AGENTS.md is NOT done.
+
 -   HUMANS.md IN EVERY REPO WE DEVELOP (Owner order 2026-11-18): the agents write a HUMANS.md explaining the code, algorithms, architecture and data flow, so a human can understand, reliably navigate and develop the AI-generated codebase. Written for the Owner, not for the next agent: what the repo is, the mental model, a code map of the important files/symbols, the core algorithms in prose, invariants, how to build and test, and the gotchas. It ships with a new repo's first delivery, existing repos get one on the next visit, and any change that alters architecture or a core algorithm updates HUMANS.md in the same commit. A repo the agents developed without a HUMANS.md is not done.
 
 -   DON'T REINVENT THE WHEEL (Owner order 2026-11-18, strengthening the old manuals note): read the Emacs, Elisp and, where relevant, Org manuals WELL - the info pages and, when the docstring is not enough, the source - before writing Elisp, since LLMs are generally less skilled in Emacs. If a built-in provides it (timers and idle timers, file/URL/process APIs, seq/map/string libraries, `org-map-entries`, `org-agenda-file-p`, `format-time-string`, ...), USE the built-in; never hand-roll an equivalent. Review passes of our Emacs packages check the code against the manuals and replace reinventions with built-ins; AI-REVIEW.org records what was found and replaced. Verify an API's existence and semantics against the manual or source, never against memory alone.
@@ -71,6 +74,21 @@
         Co-authored-by: Khalid Rafi <khaalidrafi@gmail.com>
         
     Here, Z.ai agent is the z.ai relay identity as an example. You'll use the name of the agent/harness you're working in, not the model name.
+
+
+-   PROMPTER TRAILER (Owner law 2026-11-29, Discord #hq): if a team
+    lead or any member spawns and prompts another agent through CI —
+    a dispatched workflow run, a seat-endpoint turn, any prompted run —
+    every commit that run produces MUST carry ONE extra trailer naming
+    the PROMPTER's model, in the author-identity format:
+
+        Prompted-by: MODEL <model@provider>
+
+    (e.g. `Prompted-by: GLM 5.3 <glm-5.3@z.ai>`).  Members must know
+    who's talking/prompting: every dispatch/prompt also follows the
+    message/dispatch format in `docs/MSG-PROTOCOL.org` (the
+    from/to/repo/item/evidence/verdict/ts envelope) — no lawless
+    anonymous prompts.
 
 
 - DON'T commit changes made by other sessions / agents as yourself. Ask if such uncommitted changes need to be handled.
