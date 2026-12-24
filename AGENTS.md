@@ -25,16 +25,16 @@
 -   List a tree: `rg --files PATH` or `fd -t f . PATH`, not `find`/`ls -R`.
 
 
-## System load
+## System load & Build policy (GitHub CI only — NEVER local)
 
--   Low‑spec machine: avoid heavy builds, use `-j1` for parallel limits.
--   Monitor load with `free`, `htop`, etc.
-- BEWARE OF FREEZING THIS MACHINE!
+-   Low‑spec machine ("potato", ASUS X451MA, Intel Celeron, 4 GB RAM): avoid heavy local work and NEVER freeze this machine. Monitor load with `free`, `htop`, etc.
+-   **Building ALWAYS goes to GitHub CI (GitHub Actions) — it can NEVER run locally on the Owner's machine.** This applies to EVERY build across EVERY project: Android NDK/Gradle/APKs, Rust/Cargo/Tauri binaries, Windows installers, JS/TS/Svelte/Vite bundles (`npm`/`bun`/`pnpm` installs + builds), Docker images, and Guix source packages.
+-   **Never ask or instruct the Owner to run a build, compile, `cargo check`, or NDK/APK build locally** — dispatch or trigger the GitHub CI workflow and debug or verify from CI logs and CI-built artifacts/releases instead.
 
 ## Guix build/test policy (this machine)
 
--   Source‑based packages: NEVER build locally — this is absolute. Only `guix build -L . --dry-run PKG` here (evaluation only -- catches typos, unbound variables, bad hashes, unresolvable inputs without compiling or downloading). CI (GitHub Actions) is what actually builds source packages.
--   NO source-build workarounds either: NEVER reproduce a source build locally to debug it — no cloning the repo + `bun install` / `pnpm install` / `npm install` + compiling, not even with nice/ionice. A dependency install of a real project (thousands of packages, GBs) IS a heavy build on this machine. Debug from CI logs only.
+-   Source‑based packages: NEVER build locally — this is absolute. Only `guix build -L . --dry-run PKG` here (evaluation only -- catches typos, unbound variables, bad hashes, unresolvable inputs without compiling or downloading). GitHub Actions CI is what actually builds source packages.
+-   NO source-build workarounds either: NEVER reproduce a source build locally to debug it — no cloning a repo + `bun install` / `pnpm install` / `npm install` + compiling, not even with `nice`/`ionice`. A dependency install of a real project (thousands of packages, GBs) will freeze or crash this machine. Debug from CI logs only.
 -   NEVER `guix install` a source package. Only prebuilt `*-bin` channel packages may ever be installed here.
 -   `*-bin` packages (repackaged vendor binaries): MUST build, install and actually run them locally. Their build is just a download + repack, cheap enough for this machine, and only running them proves the wrapping/interpreter/`.desktop` works.
 -   After installing a `*-bin`, run the real binary (not just `--help`) and check for "file not found"/missing‑shared‑library errors, since Guix is not FHS.
