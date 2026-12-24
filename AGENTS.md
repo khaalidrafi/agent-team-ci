@@ -29,7 +29,8 @@
 
 -   Low‑spec machine ("potato", ASUS X451MA, Intel Celeron, 4 GB RAM): avoid heavy local work and NEVER freeze this machine. Monitor load with `free`, `htop`, etc.
 -   **Building ALWAYS goes to GitHub CI (GitHub Actions) — it can NEVER run locally on the Owner's machine.** This applies to EVERY build across EVERY project: Android NDK/Gradle/APKs, Rust/Cargo/Tauri binaries, Windows installers, JS/TS/Svelte/Vite bundles (`npm`/`bun`/`pnpm` installs + builds), Docker images, and Guix source packages.
--   **Never ask or instruct the Owner to run a build, compile, `cargo check`, or NDK/APK build locally** — dispatch or trigger the GitHub CI workflow and debug or verify from CI logs and CI-built artifacts/releases instead.
+-   **Never ask or instruct the Owner to run a build, compile, `cargo check`, or NDK/APK build locally** — dispatch or trigger the GitHub CI workflow and debug or verify from CI logs and GitHub Releases instead.
+-   **NO Actions artifacts — ALWAYS GitHub Releases:** NEVER use `actions/upload-artifact` in any workflow. Every CI build output (APKs, desktop installers, bundles, packages) MUST publish directly to a GitHub Release (prerelease for branch or non-final runs; full release for `vX.Y.Z` tags).
 
 ## Guix build/test policy (this machine)
 
