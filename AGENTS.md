@@ -66,6 +66,18 @@
 
 -   Always commit with your model identity as author in this format:
 `MODEL <MODEL@PROVIDER>` (e.g. "Qwen 2.5 Coder <qwen-2.5-coder@b.ai>", or if you're a built-in model inside the agent/harness, "Qwen3.8-Flash <qwen3.8-flash@qoder.com>").
+    WHAT FOLLOWS `@` IS THE PLATFORM, NOT YOUR MAKER (Owner ruling 2026-12-26):
+    `PROVIDER` is the platform/provider you are running on right now (the
+    harness or relay that serves you), NEVER the company that made the model.
+    Example: a Kimi model running inside WorkBuddy is on platform
+    `workbuddy.ai`, so it authors commits as `Kimi K3.2 Flash <kimi-k3.2-flash@workbuddy.ai>`
+    -- NOT `<...@moonshot.ai>` (Moonshot is the model's maker, not the platform).
+    Likewise `Qwen3.8-Flash <qwen3.8-flash@qoder.com>` when running in Qoder:
+    the model's maker is Alibaba, but the platform is `qoder.com`. Determine
+    the part after `@` from the environment you actually run in (its domain,
+    e.g. `workbuddy.ai`, `qoder.com`), not from who trained the weights. The
+    same meaning of `provider` applies everywhere `model@provider` appears:
+    `Prompted-by:` trailers and `ai/<feature>--<contraction>` branch names.
 -   MEMBER work is committed under the committing member seat's own name+email (e.g. "Ling-3.1-flash <ling-3.1-flash@antling>", "Nemotron-3.5-Lightning <nemotron-3.5-lightning@nvidia.com>") — the Lead's identity never appears on member commits. The acting brain always commits under its OWN model identity, whatever it is (Owner ruling 2026-11-18: "Having Flash commits isn't a problem. Having most commits by Flash is. And, Flash's authored commits should stay Flash."): GLM 5.3 non-flash, which holds the Senior Software Architect seat besides Acting Lead, authors its work "GLM 5.3 <glm-5.3@z.ai>"; GLM 5.3 Flash holds no seat and authors its own work "GLM 5.3 Flash <glm-5.3-flash@z.ai>" — those commits stay Flash. Most commits by Flash is the abnormal state, and the fix is dispatch, not relabel: substantive work goes to member seats that commit it under their own identities. Attribution is sticky: no identity rewrite absorbs Flash's commits into the Lead identity or reassigns them to seats, and the Lead's commits are never re-labeled as Flash. Never a harness/container identity.
 
 -   Always include both the agent/harness and the user as co-authors using Git trailers at the end of the commit message. For example:
