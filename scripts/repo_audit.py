@@ -5,7 +5,7 @@ GLOBAL law (agent-team-ci AGENTS.md) and each repo's LOCAL AGENTS.md.
 Checks per repo (last N commits of the working branch and main):
   1. Author identity is a MODEL identity (Name <model@provider>),
      never the container user or the Owner.
-  2. Both Co-authored-by trailers (agent/harness + Khalid Rafi).
+  2. Powered-by (platform/harness) and single Co-authored-by (Khalid Rafi) trailers.
   3. Subject line <= 72 chars.
   4. No commits directly on main that are not on ai/main (the ai/*
      working-branch law).
@@ -25,6 +25,7 @@ BASE = "/home/z/my-project"
 OWNER_EMAILS = ("khaalidrafi@gmail.com", "khaalidrafi.twzde@slmail.me")
 BAD_AUTHORS = re.compile(r"^(Z User|root|ubuntu|runner)", re.I)
 CONTAINER_EMAILS = ("z@container", "localhost", "@users.noreply.github.com")
+TRAILER_POWERED = re.compile(r"^Powered-by: .+ <.+@.+>", re.M)
 TRAILER_CO = re.compile(r"^Co-authored-by: .*<.+@.+>", re.M)
 
 
@@ -74,11 +75,14 @@ def audit_repo(path, n=30):
                 continue  # the Owner's own commits are exempt
             if BAD_AUTHORS.match(an) or any(e in ae for e in CONTAINER_EMAILS):
                 v.append(f"{name} {b} {short}: author '{an} <{ae}>' is not a model identity")
-            if not TRAILER_CO.search(body or ""):
-                v.append(f"{name} {b} {short}: missing Co-authored-by (agent/harness) trailer")
+            if not TRAILER_POWERED.search(body or ""):
+                v.append(f"{name} {b} {short}: missing Powered-by (platform/harness) trailer")
+            co_matches = TRAILER_CO.findall(body or "")
             if not re.search(r"^Co-authored-by: Khalid Rafi <khaalidrafi@gmail\.com>",
                              body or "", re.M):
                 v.append(f"{name} {b} {short}: missing Co-authored-by Khalid Rafi trailer")
+            if len(co_matches) > 1:
+                v.append(f"{name} {b} {short}: {len(co_matches)} Co-authored-by trailers (one model per commit; harness uses Powered-by:)")
             if len(subj) > 72:
                 v.append(f"{name} {b} {short}: subject {len(subj)} chars > 72: {subj[:50]}...")
     # ai/main law: main must not carry commits that ai/main lacks

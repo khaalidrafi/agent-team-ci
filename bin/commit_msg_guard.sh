@@ -97,6 +97,7 @@ LEAD_VERB_RE='^(board|merge|ci|deploy|dispatch|review|ops|team|law|docs|brand|ha
 STALE_RELAY_RE='(z\.ai[-_]agent|noreply@z\.ai)'
 OWNER_EMAIL='khaalidrafi@gmail.com'
 KHALID_TRAILER_RE='^co-authored-by: Khalid Rafi <khaalidrafi@gmail\.com>[[:space:]]*$'
+POWERED_BY_RE='^powered-by: .+ <[^ <>,@]{2,}@[^ <>,@]{2,}>[[:space:]]*$'
 
 fail=0
 count=0
@@ -173,15 +174,16 @@ while IFS= read -rd $'\x1e' record; do
     if ! printf '%s\n' "$body" | grep -qiE "$KHALID_TRAILER_RE"; then
       reasons="${reasons}missing trailer 'Co-authored-by: Khalid Rafi <khaalidrafi@gmail.com>' (canonical email, no variants); "
     fi
-    trailers=$(printf '%s\n' "$body" | grep -icE '^co-authored-by:' || true)
-    if [ "${trailers:-0}" -lt 2 ]; then
-      reasons="${reasons}needs BOTH trailers (agent/harness + owner), found ${trailers:-0}; "
+    if ! printf '%s\n' "$body" | grep -qiE "$POWERED_BY_RE"; then
+      reasons="${reasons}missing trailer 'Powered-by: <platform/harness> <agent@domain>' (Owner ruling 2026-12-26); "
     fi
-    # Owner correction 2026-11-15: the relay trailer is exactly
-    # `Co-authored-by: Z.ai agent <agent@chat.z.ai>`; a trailer carrying
-    # a stale relay form (old name or old email) is a violation.
-    if printf '%s\n' "$body" | grep -qiE "^co-authored-by:.*${STALE_RELAY_RE}"; then
-      reasons="${reasons}stale z.ai relay trailer (law: Co-authored-by: Z.ai agent <agent@chat.z.ai>); "
+    co_count=$(printf '%s\n' "$body" | grep -icE '^co-authored-by: .+ <.+@.+>' || true)
+    if [ "${co_count:-0}" -gt 1 ]; then
+      reasons="${reasons}multiple Co-authored-by trailers (${co_count}) — law: platform uses Powered-by:, and only ONE model per commit (found extra agent/co-author); "
+    fi
+    # Owner correction 2026-11-15 / 2026-12-26: stale relay form is banned.
+    if printf '%s\n' "$body" | grep -qiE "^(co-authored-by|powered-by):.*${STALE_RELAY_RE}"; then
+      reasons="${reasons}stale z.ai relay trailer (law: Powered-by: Z.ai agent <agent@chat.z.ai>); "
     fi
     if printf '%s' "$an" | grep -qiE "$NONMODEL_NAME_RE"; then
       reasons="${reasons}author is a role/machine/harness name, not a model (law: MODEL <MODEL@PROVIDER>); "
@@ -211,7 +213,7 @@ while IFS= read -rd $'\x1e' record; do
     echo "VIOLATION ${sha}: ${subj}"
     echo "  -> author: ${an} <${ae}>"
     echo "  -> ${reasons}"
-    echo "     law: subjects name WHAT changed; author = MODEL <MODEL@PROVIDER>; BOTH trailers (harness + Khalid Rafi <khaalidrafi@gmail.com>)"
+    echo "     law: subjects name WHAT changed; author = MODEL <MODEL@PROVIDER>; Powered-by: <harness> + single Co-authored-by: Khalid Rafi <khaalidrafi@gmail.com>"
     fail=1
   fi
 done <<< "$LOG"

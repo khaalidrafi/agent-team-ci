@@ -47,10 +47,12 @@
 - AUTHOR IDENTITY — always commit under the acting brain's own model identity: `MODEL <MODEL@PROVIDER>`.
     - What follows `@` is the RUNTIME PLATFORM, not the model's maker (Owner ruling 2026-12-26): `PROVIDER` is the platform/harness serving you right now (e.g. `workbuddy.ai`, `qoder.com`, `z.ai`), never the company that trained the weights. Same meaning everywhere `model@provider` appears: `Prompted-by:` trailers and branch contractions.
     - MEMBER work commits under the member seat's own identity; the Lead's identity never appears on member commits. Attribution is sticky: no identity rewrite absorbs one seat's commits into another. Never a harness/container identity.
-- CO-AUTHOR TRAILERS on every commit — the agent/harness and the user:
+- TRAILERS on every commit (Owner ruling 2026-12-26) — platform/harness uses `Powered-by:`, the human Owner uses `Co-authored-by:`, and ONLY ONE model belongs in any commit (never list a second agent/model in `Co-authored-by:`):
 
-        Co-authored-by: Z.ai agent <agent@chat.z.ai>
+        Powered-by: Z.ai agent <agent@chat.z.ai>
         Co-authored-by: Khalid Rafi <khaalidrafi@gmail.com>
+
+    Use the platform/harness name you are running in (e.g. `Google AI Studio <agent@aistudio.google.com>`), not the model name. If another agent contributed to a file, split its work into its own commit under its own author identity (or ask that member to rewrite its own commit).
 
 - PROMPTED-BY TRAILER (Owner 2026-11-29): any run spawned by prompting another agent (dispatched workflow, seat-endpoint turn) adds ONE trailer naming the prompter: `Prompted-by: MODEL <model@provider>`. Dispatches follow the envelope in `docs/MSG-PROTOCOL.org`.
 - Never commit other sessions'/agents' changes as yourself — ask if they need handling.
