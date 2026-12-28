@@ -32,7 +32,7 @@
 ## Code
 
 - Keep code simple, short, well-commented; don't overengineer; work FAST.
-- Code review is VERY important for AI-generated code: facilitate it (suggest review tooling), ask the Owner to review crucial parts as they develop, and document what to review in AI-REVIEW.org with a TODO tree.
+- AI-REVIEW.org IS STRICTLY FOR HUMAN REVIEW (Owner ruling 2026-12-28): `AI-REVIEW.org` is exclusively a backlog of items for humans to review and mark DONE, containing items suggested by agents. Agents document what crucial code surfaces, architecture decisions, and security risks the Owner should inspect as a TODO tree (specifying file, rationale, and verification criteria). Agents MUST NEVER use `AI-REVIEW.org` as their own work log or changelog, and agents MUST NEVER mark items DONE. Only humans review the code and mark items DONE.
 - No technical debt for future humans: clear comments, descriptive commit messages, code that is easy to review/debug/build on; remind the Owner to review works that would be harder to review later.
 - COMMIT MESSAGE FORMAT (Owner 2026-11-08: subject NAMES, description goes in the BODY):
         subject line ~50 chars, NEVER over 72, only names the change
